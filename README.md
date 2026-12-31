@@ -40,19 +40,22 @@ Every client uses the same address:
 https://mcp.vinewalker.com/mcp
 ```
 
-Sign in with your email address and the one-time code we send. There is no API key and nothing to install.
+Sign in with your email address and the one-time code we send, then select **Allow** on the page that follows. There is no API key and nothing to install.
+
+We connected Claude Code and the Codex CLI ourselves on December 31, 2026. For Claude, Grok Build and VS Code, the steps follow each app's own documentation: [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Grok Build](https://docs.grok.com/build/agents-window/mcp), [VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
 
 ### Claude
 
-On the web or in the desktop app, open [Connectors](https://claude.ai/customize/connectors), then **+ Add** and **Add custom connector**. Paste the address, continue, and sign in. On Team and Enterprise plans, an owner adds it first.
+On the web or in the desktop app, open [Connectors](https://claude.ai/customize/connectors), then **+ Add** and **Add custom connector**. Paste the address, continue, check that the sign-in method is **OAuth**, add it and sign in. On Team and Enterprise plans, an owner adds it first.
 
 In Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user vinewalker https://mcp.vinewalker.com/mcp
+claude mcp login vinewalker
 ```
 
-Then type `/mcp`, choose vinewalker and sign in.
+The second command starts the sign-in. If no browser opens, open the address it prints. `claude mcp list` then shows the server as `✔ Connected`.
 
 ### Grok Build (formerly Cursor)
 
@@ -70,7 +73,7 @@ Add this to `~/.cursor/mcp.json`, then open **Customize** and sign in:
 
 ### VS Code
 
-1. Run **Chat: Open Customizations** from the Command Palette and select **MCP Servers**.
+1. In a chat session, choose **Copilot** in the **Session Target** menu. Run **Chat: Open Customizations** from the Command Palette and select **MCP Servers**.
 2. Select **Add Server** (**+**) in the **User** group, then **HTTP (HTTP or Server-Sent Events)**.
 3. Paste the address and give it the ID `vinewalker`.
 4. Choose **Global**, then **Copilot Global**, and accept the trust and sign-in requests.
@@ -81,6 +84,8 @@ Add this to `~/.cursor/mcp.json`, then open **Customize** and sign in:
 codex mcp add vinewalker --url https://mcp.vinewalker.com/mcp
 codex mcp login vinewalker
 ```
+
+Codex usually starts the sign-in as soon as you add the server. If it did not, run the second command.
 
 ### First request
 
