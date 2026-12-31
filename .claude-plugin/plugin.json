@@ -1,0 +1,19 @@
+{
+  "name": "vinewalker",
+  "displayName": "Vinewalker SEO Crawler",
+  "version": "1.0.0",
+  "description": "Audits public websites for technical SEO problems, shows the evidence and the fix for each, and rechecks pages after you change them.",
+  "author": {
+    "name": "Pierre Dondin",
+    "email": "hello@vinewalker.com",
+    "url": "https://vinewalker.com"
+  },
+  "homepage": "https://vinewalker.com",
+  "license": "MIT",
+  "keywords": ["vinewalker", "seo", "seo-audit", "crawler", "broken-links"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://vinewalker.com/docs/connect",
+  "supportUrl": "https://vinewalker.com/docs/connect",
+  "privacyPolicyUrl": "https://vinewalker.com/privacy",
+  "termsOfServiceUrl": "https://vinewalker.com/terms"
+}
