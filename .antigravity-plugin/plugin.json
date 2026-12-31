@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "vinewalker",
   "displayName": "Vinewalker SEO Crawler",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Audits public websites for technical SEO problems, shows the evidence and the fix for each, and rechecks pages after you change them.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

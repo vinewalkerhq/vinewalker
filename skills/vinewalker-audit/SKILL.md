@@ -42,11 +42,13 @@ If the user says something is intended, record it with `set_issue_status`: `stat
 ## Ask first
 
 - `watch_site` emails the account owner when a new error or warning appears. Turn it on only when asked. `stop_watching` ends it.
-- `delete_site` and `delete_account` erase data for good, and a stopped crawl (`stop_crawl`) cannot be resumed. Use them only on a clear request. The two deletions are refused without `confirm` true: name what will be erased, get a yes, then send it.
+- `delete_site` and `delete_account` erase data for good, and a stopped crawl (`stop_crawl`) cannot be resumed. Use them only on a clear request. An account with a paid plan cannot be deleted until that plan has ended. The two deletions are refused without `confirm` true: name what will be erased, get a yes, then send it.
 - `send_feedback` sends a message to the people who make Vinewalker. Show the text and get a yes before sending.
 
 ## Report
 
 Three short lists: fixed and confirmed by a recheck, proposed and waiting for a yes, needs the owner. Give the pages and the evidence. If the crawl stopped at a plan limit or left files unchecked, say so.
+
+A crawl that read no page says nothing about the site, whatever the score. If the tools give a reason, such as robots.txt or a firewall, pass it on, and never call that site healthy.
 
 Say what was not looked at when it matters: Vinewalker does not run JavaScript, cannot reach private or local sites, stops at 10,000 pages per site (100 on the free plan), and gives no ranking or backlink data. A clean report means that its checks passed and nothing more.
