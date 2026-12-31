@@ -42,13 +42,27 @@ https://mcp.vinewalker.com/mcp
 
 Sign in with your email address and the one-time code we send, then select **Allow** on the page that follows. There is no API key and nothing to install.
 
-We connected Claude Code and the Codex CLI ourselves on December 31, 2026. For Claude, Grok Build and VS Code, the steps follow each app's own documentation: [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Grok Build](https://docs.grok.com/build/agents-window/mcp), [VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
+"Tested" means that we connected that version ourselves on December 31, 2026, and signed in. For the others, the steps come from the client's own documentation, read the same day. If one of them is wrong, tell us at hello@vinewalker.com.
+
+| Client | State | Official page |
+| --- | --- | --- |
+| [Claude](#claude) | Not tested | [Custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) |
+| [Claude Code](#claude-code) | Tested, 2.1.358 | [MCP](https://code.claude.com/docs/en/mcp) |
+| [Codex](#codex) | Tested, CLI 0.180.0 | [MCP](https://learn.chatgpt.com/docs/extend/mcp) |
+| [Grok Build](#grok-build-formerly-cursor) | Not tested | [MCP](https://docs.grok.com/build/agents-window/mcp) |
+| [VS Code](#vs-code) | Not tested | [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers) |
+| [Antigravity](#antigravity) | Not tested | [MCP](https://antigravity.google/docs/mcp) |
+| [Gemini CLI](#gemini-cli) | Not tested | [MCP servers](https://geminicli.com/docs/tools/mcp-server/) |
+| [Cline](#cline) | Not tested | [MCP](https://docs.cline.bot/mcp/mcp-overview) |
+| [OpenCode](#opencode) | Tested, 1.19.6 | [MCP servers](https://opencode.ai/docs/mcp-servers/) |
+| [goose](#goose) | Tested, 1.64.0 | [Extensions](https://goose-docs.ai/docs/getting-started/using-extensions) |
+| [Zed](#zed) | Not tested | [MCP](https://zed.dev/docs/ai/mcp) |
 
 ### Claude
 
 On the web or in the desktop app, open [Connectors](https://claude.ai/customize/connectors), then **+ Add** and **Add custom connector**. Paste the address, continue, check that the sign-in method is **OAuth**, add it and sign in. On Team and Enterprise plans, an owner adds it first.
 
-In Claude Code:
+### Claude Code
 
 ```bash
 claude mcp add --transport http --scope user vinewalker https://mcp.vinewalker.com/mcp
@@ -56,6 +70,15 @@ claude mcp login vinewalker
 ```
 
 The second command starts the sign-in. If no browser opens, open the address it prints. `claude mcp list` then shows the server as `✔ Connected`.
+
+### Codex
+
+```bash
+codex mcp add vinewalker --url https://mcp.vinewalker.com/mcp
+codex mcp login vinewalker
+```
+
+Codex usually starts the sign-in as soon as you add the server. If it did not, run the second command.
 
 ### Grok Build (formerly Cursor)
 
@@ -78,22 +101,115 @@ Add this to `~/.cursor/mcp.json`, then open **Customize** and sign in:
 3. Paste the address and give it the ID `vinewalker`.
 4. Choose **Global**, then **Copilot Global**, and accept the trust and sign-in requests.
 
-### Codex
+The same thing by hand, in `~/.copilot/mcp-config.json`:
 
-```bash
-codex mcp add vinewalker --url https://mcp.vinewalker.com/mcp
-codex mcp login vinewalker
+```json
+{
+  "mcpServers": {
+    "vinewalker": {
+      "type": "http",
+      "url": "https://mcp.vinewalker.com/mcp",
+      "tools": ["*"]
+    }
+  }
+}
 ```
 
-Codex usually starts the sign-in as soon as you add the server. If it did not, run the second command.
+### Antigravity
 
-### First request
+Add this to `~/.gemini/config/mcp_config.json`. Then, in the app, open **Plugins**, **Installed**, and select **Authenticate** next to `vinewalker`. In the CLI, use `/mcp`.
+
+```json
+{
+  "mcpServers": {
+    "vinewalker": {
+      "serverUrl": "https://mcp.vinewalker.com/mcp"
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+```bash
+gemini mcp add --scope user --transport http vinewalker https://mcp.vinewalker.com/mcp
+```
+
+Then type `/mcp auth vinewalker` in Gemini CLI.
+
+### Cline
+
+Add this to the MCP settings file: **MCP Servers**, **Configure**, **Configure MCP Servers** in the extension, or `~/.cline/data/settings/cline_mcp_settings.json` for the CLI. Keep the `type` line, because Cline uses an older transport without it.
+
+```json
+{
+  "mcpServers": {
+    "vinewalker": {
+      "type": "streamableHttp",
+      "url": "https://mcp.vinewalker.com/mcp"
+    }
+  }
+}
+```
+
+In the CLI, run `cline mcp` and choose **Authorize OAuth**.
+
+### OpenCode
+
+```bash
+opencode mcp add vinewalker --url https://mcp.vinewalker.com/mcp
+opencode mcp auth vinewalker
+```
+
+### goose
+
+```bash
+goose session --with-streamable-http-extension "https://mcp.vinewalker.com/mcp"
+```
+
+The sign-in page opens in your browser. If it does not, open the address goose prints.
+
+### Zed
+
+Add this to your settings file. Zed then asks you to sign in.
+
+```json
+{
+  "context_servers": {
+    "vinewalker": {
+      "url": "https://mcp.vinewalker.com/mcp"
+    }
+  }
+}
+```
+
+If something fails, the [setup guide](https://vinewalker.com/docs/connect) covers the usual causes.
+
+## Three requests to try
+
+**Audit a site**
 
 ```text
 Crawl yoursite.com with Vinewalker and show me the five problems to fix first. For each, give the pages, what was found on them and what to change. Change nothing yet.
 ```
 
-If something fails, the [setup guide](https://vinewalker.com/docs/connect) covers the usual causes.
+Expect a crawl first, then a short list by priority. A broken link in a menu counts as one repair, even when every page shows it.
+
+**Check a repair**
+
+```text
+I repaired the broken links on yoursite.com/about and yoursite.com/contact. Recheck both pages with Vinewalker and tell me what is fixed and what is left.
+```
+
+Expect both live pages to be fetched again, then for each one what is fixed, what is still there and what is new. Other pages with the same problem stay open until they are rechecked or crawled.
+
+**See what changed**
+
+```text
+What changed on yoursite.com since the last crawl? Tell me what is new, what is fixed and what is still there.
+```
+
+Expect a comparison of two crawls, so the site needs at least two. With one crawl, your assistant should offer to run another.
 
 ## Limits
 
